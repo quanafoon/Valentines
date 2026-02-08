@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valetines</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 id="header">Valentines</h1>
+
+    <div id="create-container">
+        <input id="fromForm" type="text" placeholder="From">
+        <input id="toForm" type="text" placeholder="To">
+        <button class="btn" id="create-btn">Share!</button>
+    </div>
+    <script>
+        const from = document.getElementById("fromForm");
+        const to = document.getElementById("toForm");
+        const create = document.getElementById("create-btn");
+        const share = document.getElementById("share");
+        create.addEventListener("click", () => {
+            let baseUrl = window.location.href.split('?')[0];
+            let fromValue = from.value;
+            let toValue = to.value;
+            let message = `Click Me ${baseUrl}letter.html?from=${fromValue}&to=${toValue}`;
+            let url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.location.href = url;
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I love you</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 id="header">Will you be my Valentine?!</h1>
+
+    <div id="main-container">
+        <div class="person-container">
+            <p>From: </p>
+            <p id="from" class="name"></p>
+        </div>
+        <div class="person-container">
+            <p>To: </p>
+            <p id="to" class="name"></p>
+        </div>
+        <div id="buttons">
+            <button id="yes-btn" class="btn">Yes!</button>
+            <button id="no-btn" class="btn" >No :(</button>
+        </div>
+        <p id="no-handler"></p>
+    </div>
+    <script>
+        const header = document.getElementById("header");
+        const fromField = document.getElementById("from");
+        const toField = document.getElementById("to");
+        const yes = document.getElementById("yes-btn");
+        const no = document.getElementById("no-btn");
+        const noHandler = document.getElementById("no-handler");
+        const main = document.getElementById("main-container");
+        const url = new URLSearchParams(window.location.search);
+        const from = url.get("from");
+        const to = url.get("to");
+        const noList = ["ok but let's try that again", "good try! but this time try loving me?" ,"solid attempt! but let's remember that I know where you live!", "you're so lucky that you're cute! a little more to the left."];
+        const yesGIF = "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmQyMzA5eWEya3F1cnoyeGdldjFhYzY1dGFzbnpsdDhuZXRpbTdpdSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/UO5elnTqo4vSg/200.gif";
+        var count = 0;
+        fromField.innerText = from;
+        toField.innerText = to;
+
+        no.addEventListener("click", () => {
+            if(count >= noList.length){
+                count=0;
+            }
+            noHandler.innerText = noList[count];
+            count++;
+        });
+        yes.addEventListener("click", () => {
+            header.innerHTML = "OMG!!!";
+            main.innerHTML = "<img src='" + yesGIF + "''>";
+        });
+    </script>
+</body>
+</html>

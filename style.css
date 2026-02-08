@@ -1,0 +1,101 @@
+@media (orientation: portrait){
+    #main-container{
+        width:95vw;
+        margin:0;
+    }
+}
+@media (orientation: landscape){
+    #main-container{
+        width:60vw;
+        margin:0;
+    }
+}
+body{
+    background:linear-gradient(90deg, #9B2CDB  0%, #DB2C81 50%, #DB2C43 100%);
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+}
+#main-container{
+    background-color: white;
+    height: 50vh;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    min-height: min-content;
+}
+#header{
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+.person-container{
+    display: flex;
+    gap:10px;
+}
+.name{
+    color: #DB2C43;
+    font-weight: bolder;
+    word-break: break-all;
+}
+.buttons{
+    display: flex;
+    flex-wrap: wrap;
+    margin:auto;
+}
+.btn{
+    padding:5px;
+    min-width: 8rem;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    border-radius: 10px;
+    border-color: transparent;
+    font-size: 15px;
+}
+#yes-btn{
+    background-color: #DB2C43;
+    color:white;
+    cursor: pointer;
+    transition: background-color 1s ease;
+}
+#no-btn{
+    background-color: grey;
+    color:white;
+    cursor: not-allowed;
+}
+#yes-btn:hover{
+    background-color: #9B2CDB;
+}
+#no-handler{
+    font-size: 15px;
+}
+#create-btn{
+    background-color: rgb(255, 0, 81);
+    border: 2px solid white;
+    color:white;
+    cursor: pointer;
+}
+input{
+    border:none;
+    border-bottom:1px solid grey;
+    padding:10px;
+    min-width: 50vw;
+}
+input:focus {
+  border: none;
+  border-bottom: 2px solid #9B2CDB;
+  outline: none;
+  box-shadow: none;
+}
+#create-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    gap:50px;
+    width:100%;
+}
